@@ -1,96 +1,96 @@
 {
- "running_hours": 473.7,
- "trade_span_hours": 474.7,
+ "running_hours": 645.2,
+ "trade_span_hours": 646.1,
  "universe_latest": {
-  "kalshi/Economics": 36,
-  "kalshi/Elections": 56,
-  "kalshi/Entertainment": 20,
-  "kalshi/Mentions": 5,
-  "kalshi/Politics": 3,
-  "pm/finance": 2,
+  "kalshi/Economics": 23,
+  "kalshi/Elections": 62,
+  "kalshi/Entertainment": 19,
+  "kalshi/Mentions": 13,
+  "kalshi/Politics": 2,
+  "kalshi/Science and Technology": 1,
   "pm/other": 10,
-  "pm/politics": 20
+  "pm/politics": 16
  },
  "longshot_buying_observed": {
   "kalshi": {
-   "dollars_per_day": 164737,
-   "contracts_per_day": 1753939,
-   "trades": 88446
+   "dollars_per_day": 184620,
+   "contracts_per_day": 1968396,
+   "trades": 129010
   },
   "pm": {
-   "dollars_per_day": 188277,
-   "contracts_per_day": 1846803,
-   "trades": 42590
+   "dollars_per_day": 195466,
+   "contracts_per_day": 1980509,
+   "trades": 62612
   }
  },
  "markets_with_longshot_buys": {
-  "kalshi": 700,
-  "pm": 207
+  "kalshi": 933,
+  "pm": 260
  },
  "book_latest": {
   "kalshi": {
-   "avg_ask_size_at_touch": 12537,
-   "avg_ask_depth_to_20c": 129768,
-   "avg_spread_cents": 1.9
+   "avg_ask_size_at_touch": 9209,
+   "avg_ask_depth_to_20c": 76386,
+   "avg_spread_cents": 1.5
   },
   "pm": {
-   "avg_ask_size_at_touch": 80633,
-   "avg_ask_depth_to_20c": 406795,
-   "avg_spread_cents": 1.0
+   "avg_ask_size_at_touch": 209485,
+   "avg_ask_depth_to_20c": 472247,
+   "avg_spread_cents": 0.8
   }
  },
  "paper_orders": {
   "kalshi/improve": {
-   "placed": 1407,
-   "filled": 858,
-   "fill_rate": 0.61,
-   "avg_hours_to_fill": 28.9
+   "placed": 1840,
+   "filled": 1023,
+   "fill_rate": 0.556,
+   "avg_hours_to_fill": 32.5
   },
   "kalshi/join": {
-   "placed": 1503,
-   "filled": 680,
-   "fill_rate": 0.452,
-   "avg_hours_to_fill": 55.2
+   "placed": 1979,
+   "filled": 809,
+   "fill_rate": 0.409,
+   "avg_hours_to_fill": 60.9
   },
   "pm/improve": {
-   "placed": 351,
-   "filled": 273,
-   "fill_rate": 0.778,
-   "avg_hours_to_fill": 7.9
+   "placed": 459,
+   "filled": 373,
+   "fill_rate": 0.813,
+   "avg_hours_to_fill": 9.3
   },
   "pm/join": {
-   "placed": 485,
-   "filled": 331,
-   "fill_rate": 0.682,
-   "avg_hours_to_fill": 29.0
+   "placed": 609,
+   "filled": 426,
+   "fill_rate": 0.7,
+   "avg_hours_to_fill": 30.2
   }
  },
  "partially_filled_live_orders": {
   "kalshi": {
-   "n": 186,
-   "avg_filled": 35.8
+   "n": 278,
+   "avg_filled": 33.6
   },
   "pm": {
-   "n": 37,
-   "avg_filled": 30.8
+   "n": 40,
+   "avg_filled": 31.2
   }
  },
  "adverse_selection_mid_move_1h_after_fill_cents": {
-  "n": 1972,
-  "mean": 0.01,
+  "n": 2408,
+  "mean": -0.0,
   "share_up": 0.47
  },
  "positions": {
   "kalshi": {
-   "opened": 1476,
-   "premium_collected_usd": 14204,
-   "resolved": 177,
-   "realised_pnl_usd": -328,
-   "longshots_that_hit": 19
+   "opened": 1755,
+   "premium_collected_usd": 16975,
+   "resolved": 352,
+   "realised_pnl_usd": -332,
+   "longshots_that_hit": 35
   },
   "pm": {
-   "opened": 604,
-   "premium_collected_usd": 7183,
+   "opened": 799,
+   "premium_collected_usd": 9448,
    "resolved": 0,
    "realised_pnl_usd": 0,
    "longshots_that_hit": 0
@@ -100,89 +100,89 @@
   {
    "platform": "kalshi",
    "market": "CONTROLH-2026-R",
-   "dollars": 1270059,
-   "trades": 15308
+   "dollars": 2077998,
+   "trades": 31477
   },
   {
    "platform": "kalshi",
    "market": "KXBALANCEPOWERCOMBO-27FEB-RR",
-   "dollars": 813720,
-   "trades": 4260
-  },
-  {
-   "platform": "pm",
-   "market": "0x5db999fad322cea2914535aae5517060c3f80ad6d8c0231cde2124a434d16846",
-   "dollars": 454816,
-   "trades": 1635
-  },
-  {
-   "platform": "pm",
-   "market": "0x12aa13b3da17ceae1b0a59b5d5b77121e91bb79b4bb0b52bf6543ed3f8d0953b",
-   "dollars": 425185,
-   "trades": 1160
-  },
-  {
-   "platform": "pm",
-   "market": "0xdf9bf27ee5757c55b44b8b9826ddc9ec3a8809aa3278634c45edbb7fc8f1a3e3",
-   "dollars": 382785,
-   "trades": 1788
-  },
-  {
-   "platform": "kalshi",
-   "market": "CONTROLH-2026-D",
-   "dollars": 233783,
-   "trades": 6073
+   "dollars": 1189159,
+   "trades": 8249
   },
   {
    "platform": "pm",
    "market": "0xc5eae79d1ffe716572353962eb926b1e3964c500a4880a7a94f58408218ee76b",
-   "dollars": 216832,
-   "trades": 1389
+   "dollars": 556620,
+   "trades": 2746
+  },
+  {
+   "platform": "pm",
+   "market": "0x5db999fad322cea2914535aae5517060c3f80ad6d8c0231cde2124a434d16846",
+   "dollars": 531367,
+   "trades": 2564
+  },
+  {
+   "platform": "pm",
+   "market": "0x12aa13b3da17ceae1b0a59b5d5b77121e91bb79b4bb0b52bf6543ed3f8d0953b",
+   "dollars": 490511,
+   "trades": 1295
+  },
+  {
+   "platform": "pm",
+   "market": "0xdf9bf27ee5757c55b44b8b9826ddc9ec3a8809aa3278634c45edbb7fc8f1a3e3",
+   "dollars": 443112,
+   "trades": 1963
+  },
+  {
+   "platform": "kalshi",
+   "market": "CONTROLH-2026-D",
+   "dollars": 328096,
+   "trades": 9674
   },
   {
    "platform": "pm",
    "market": "0x4e4f77e7dbf4cab666e9a1943674d7ae66348e862df03ea6f44b11eb95731928",
-   "dollars": 198022,
-   "trades": 1145
+   "dollars": 320651,
+   "trades": 2789
   },
   {
    "platform": "pm",
    "market": "0xd5d9fc47718bd553592d126b1fa5e87183d27f3936975b0c04cc0f2dec1f1bb4",
-   "dollars": 190236,
-   "trades": 1779
+   "dollars": 315227,
+   "trades": 2993
   },
   {
-   "platform": "pm",
-   "market": "0x1674c7a654ad25b68e9df7ac71e3711ecc5c86bde2063ceb8be586ea9c44f028",
-   "dollars": 164348,
-   "trades": 1094
+   "platform": "kalshi",
+   "market": "KXBLUEWAVECOMBO-27FEB",
+   "dollars": 214122,
+   "trades": 3403
   }
  ],
  "btc_favourites": {
-  "events_traded": 15,
-  "strikes_signalled": 156,
+  "events_traded": 19,
+  "strikes_signalled": 202,
   "join_orders": {
-   "placed": 156,
-   "filled": 62,
-   "expired": 94,
+   "placed": 202,
+   "filled": 77,
+   "expired": 125,
    "live": 0,
-   "fill_rate": 0.397
+   "fill_rate": 0.381
   },
   "taker": {
-   "positions": 156,
-   "resolved": 156,
-   "realised_pnl_usd": 95.8,
-   "cents_per_contract": 0.61,
-   "win_rate": 0.968,
-   "avg_price": 0.959
+   "positions": 202,
+   "resolved": 194,
+   "realised_pnl_usd": 249.23,
+   "cents_per_contract": 1.28,
+   "win_rate": 0.974,
+   "avg_price": 0.958
   },
   "join": {
-   "positions": 62,
-   "resolved": 62,
-   "realised_pnl_usd": 71.0,
-   "cents_per_contract": 1.15,
-   "win_rate": 0.952,
-   "avg_price": 0.94
+   "positions": 77,
+   "resolved": 76,
+   "realised_pnl_usd": 157.0,
+   "cents_per_contract": 2.07,
+   "win_rate": 0.961,
+   "avg_price": 0.939
   },
   "daily_pnl_usd": [
    {
@@ -354,6 +354,36 @@
     "day": "2026-10-17",
     "kind": "taker",
     "pnl": -71.98
+   },
+   {
+    "day": "2026-10-20",
+    "kind": "join",
+    "pnl": 28.0
+   },
+   {
+    "day": "2026-10-20",
+    "kind": "taker",
+    "pnl": 43.0
+   },
+   {
+    "day": "2026-10-21",
+    "kind": "join",
+    "pnl": 26.0
+   },
+   {
+    "day": "2026-10-21",
+    "kind": "taker",
+    "pnl": 63.69
+   },
+   {
+    "day": "2026-10-24",
+    "kind": "join",
+    "pnl": 32.0
+   },
+   {
+    "day": "2026-10-24",
+    "kind": "taker",
+    "pnl": 46.74
    }
   ],
   "backtest_reference": {
