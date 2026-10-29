@@ -48,6 +48,15 @@ if has_strategy:
     daily = q("SELECT date(opened_ts, 'unixepoch'), kind, SUM(pnl) FROM positions WHERE strategy='btc_fav' AND result IS NOT NULL GROUP BY 1, 2 ORDER BY 1")
     btc["daily_pnl_usd"] = [dict(day=d, kind=k, pnl=round(v, 2)) for d, k, v in daily]
     btc["backtest_reference"] = dict(taker_cents=2.7, join_cents=4.65, win_rate=0.97)
+    # Days placed late because no cycle ran in the 4h window (usually the Mac asleep), kept apart from the results above.
+    late = {}
+    for kind in ("taker", "join", "join_partial"):
+        r = q("SELECT COUNT(*), SUM(result IS NOT NULL), SUM(pnl), SUM(CASE WHEN result IS NOT NULL THEN size END), SUM(result=side) FROM positions WHERE strategy='btc_fav_late' AND kind=?", kind)[0]
+        if r[0]:
+            late[kind] = dict(positions=r[0], resolved=r[1] or 0, realised_pnl_usd=round(r[2] or 0, 2),
+                              cents_per_contract=round(100 * (r[2] or 0) / r[3], 2) if r[3] else None, win_rate=round((r[4] or 0) / r[1], 3) if r[1] else None)
+    late_days = q("SELECT COUNT(DISTINCT o.market) FROM orders o WHERE o.strategy='btc_fav_late'")[0][0] or 0
+    btc["late"] = dict(strikes=late_days, **late) if late_days else None
     out["btc_favourites"] = btc
     out["positions"] = {p: dict(opened=n, premium_collected_usd=round(prem or 0), resolved=r or 0, realised_pnl_usd=round(pnl or 0), longshots_that_hit=h or 0)
                         for p, n, prem, r, pnl, h in q("SELECT platform, COUNT(*), SUM(size*price), SUM(CASE WHEN result IS NOT NULL THEN 1 ELSE 0 END), SUM(pnl), SUM(CASE WHEN result=side THEN 1 ELSE 0 END) FROM positions WHERE strategy='longshot' GROUP BY 1")}

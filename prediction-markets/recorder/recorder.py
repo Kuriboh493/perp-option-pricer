@@ -21,6 +21,11 @@ PM_EXCLUDE = re.compile(r"bitcoin|btc|ethereum|\beth\b|solana|\bsol\b|xrp|doge|c
 _last = {"kalshi": 0.0, "pm": 0.0, "cb": 0.0}
 # Strategy 2: favourites on Kalshi's daily BTC contracts (tested out of sample in ../kalshi-btc/)
 BTC_LEAD_S, BTC_WINDOW_S, BTC_ORDER_LIFE_S = 4 * 3600, 1800, 3600
+# If no cycle ran in the window (usually because the Mac was asleep), place late until 2h before the close.
+# Late trades are kept as strategy 'btc_fav_late', so they never mix into the 4h results the backtest is compared with.
+BTC_LATE_UNTIL_S = 2 * 3600
+BTC_STRATEGIES = ("btc_fav", "btc_fav_late")
+_btc_missed, _last_cycle = set(), [None]
 BTC_WIDTH, BTC_FAV = 0.03, 0.80
 
 
@@ -257,7 +262,7 @@ def resolve_positions(con, now):
 
 def settle(con, platform, market, result, now):
     for pid, side, price, size, strategy, fee in con.execute("SELECT id, side, price, size, strategy, COALESCE(fee, 0) FROM positions WHERE platform=? AND market=? AND result IS NULL", (platform, market)).fetchall():
-        if strategy == "btc_fav":                                     # long the favourite: collect 1 - p if it wins
+        if strategy in BTC_STRATEGIES:                                # long the favourite: collect 1 - p if it wins
             pnl = size * ((1 - price) if result == side else -price) - fee
         else:                                                         # short the longshot: keep the premium if it loses
             pnl = size * (price if result != side else -(1 - price))
@@ -297,8 +302,21 @@ def btc_place(con, now, force_event=None):
     if not ms:
         return
     close = int(dt.datetime.fromisoformat(ms[0]["close_time"].replace("Z", "+00:00")).timestamp())
-    if not force_event and not (close - BTC_LEAD_S <= now < close - BTC_LEAD_S + BTC_WINDOW_S):
-        return
+    start, end = close - BTC_LEAD_S, close - BTC_LEAD_S + BTC_WINDOW_S
+    strategy = "btc_fav"
+    if not force_event:
+        if now < start:
+            return
+        if now >= end:
+            if now < close - BTC_LATE_UNTIL_S:
+                strategy = "btc_fav_late"
+            else:
+                if ev not in _btc_missed:
+                    _btc_missed.add(ev)
+                    last = _last_cycle[0]
+                    since = f"; the previous cycle ran at {dt.datetime.fromtimestamp(last, dt.timezone.utc):%H:%M} UTC" if last else ""
+                    log(f"btc favourites: missed {ev}: no cycle ran from 4h to 2h before the close (the Mac was probably asleep{since})")
+                return
     spot = btc_spot()
     if not spot:
         return
@@ -318,14 +336,15 @@ def btc_place(con, now, force_event=None):
             side, bid, ask, queue = "no", round(1 - ya, 4), round(1 - yb, 4), yas
         else:
             continue
-        con.execute("INSERT INTO orders(platform,market,side,kind,price,size,remaining,queue_ahead,placed_ts,status,strategy) VALUES('kalshi',?,?,'join',?,?,?,?,?,'live','btc_fav')",
-                    (m["ticker"], side, bid, ORDER_SIZE, ORDER_SIZE, queue, now))
-        con.execute("INSERT INTO positions(platform,market,side,price,size,opened_ts,strategy,kind,fee) VALUES('kalshi',?,?,?,?,?,'btc_fav','taker',?)",
-                    (m["ticker"], side, ask, ORDER_SIZE, now, taker_fee(ask)))
+        con.execute("INSERT INTO orders(platform,market,side,kind,price,size,remaining,queue_ahead,placed_ts,status,strategy) VALUES('kalshi',?,?,'join',?,?,?,?,?,'live',?)",
+                    (m["ticker"], side, bid, ORDER_SIZE, ORDER_SIZE, queue, now, strategy))
+        con.execute("INSERT INTO positions(platform,market,side,price,size,opened_ts,strategy,kind,fee) VALUES('kalshi',?,?,?,?,?,?,'taker',?)",
+                    (m["ticker"], side, ask, ORDER_SIZE, now, strategy, taker_fee(ask)))
         n += 1
     con.execute("INSERT INTO btc_events VALUES(?,?,?,?,?)", (ev, now, close, spot, n))
     con.commit()
-    log(f"btc favourites: {ev} spot {spot:,.0f}, {n} strikes beyond 80/20, {(close - now) / 3600:.2f}h before close")
+    log(f"btc favourites: {ev} spot {spot:,.0f}, {n} strikes beyond 80/20, {(close - now) / 3600:.2f}h before close"
+        + (" (late: no cycle ran in the normal window, so these are kept as btc_fav_late)" if strategy == "btc_fav_late" else ""))
 
 
 def btc_advance(con, now):
@@ -335,8 +354,8 @@ def btc_advance(con, now):
     each fill portion is recorded with the trade that caused it, and an order that expires partly filled books a
     'join_partial' position for the filled quantity."""
     from btc_maker import favourite_sell_trades, replay_fills
-    rows = con.execute("SELECT id, market, side, price, remaining, queue_ahead, placed_ts FROM orders WHERE strategy='btc_fav' AND status='live'").fetchall()
-    for oid, market, side, price, remaining, queue, placed in rows:
+    rows = con.execute("SELECT id, market, side, price, remaining, queue_ahead, placed_ts, strategy FROM orders WHERE strategy IN (?,?) AND status='live'", BTC_STRATEGIES).fetchall()
+    for oid, market, side, price, remaining, queue, placed, strategy in rows:
         r = kget(f"/markets/trades?ticker={market}&limit=1000&min_ts={int(placed)}")
         trades = [dict(ts=dt.datetime.fromisoformat(t["created_time"].replace("Z", "+00:00")).timestamp(), taker_side=t.get("taker_side"),
                        yes_price=float(t["yes_price_dollars"]), no_price=float(t["no_price_dollars"]), count=float(t.get("count_fp") or 0),
@@ -351,14 +370,14 @@ def btc_advance(con, now):
         if done:
             filled_ts = portions[-1]["ts"]
             con.execute("UPDATE orders SET status='filled', filled_ts=?, remaining=0, queue_ahead=0 WHERE id=?", (filled_ts, oid))
-            con.execute("INSERT INTO positions(platform,market,side,price,size,opened_ts,strategy,kind,fee) VALUES('kalshi',?,?,?,?,?,'btc_fav','join',0)",
-                        (market, side, price, ORDER_SIZE, filled_ts))
+            con.execute("INSERT INTO positions(platform,market,side,price,size,opened_ts,strategy,kind,fee) VALUES('kalshi',?,?,?,?,?,?,'join',0)",
+                        (market, side, price, ORDER_SIZE, filled_ts, strategy))
         else:
             con.execute("UPDATE orders SET status='expired', remaining=?, queue_ahead=? WHERE id=?", (rem, q, oid))
             filled = remaining - rem
             if filled > 1e-9:
-                con.execute("INSERT INTO positions(platform,market,side,price,size,opened_ts,strategy,kind,fee) VALUES('kalshi',?,?,?,?,?,'btc_fav','join_partial',0)",
-                            (market, side, price, filled, portions[-1]["ts"]))
+                con.execute("INSERT INTO positions(platform,market,side,price,size,opened_ts,strategy,kind,fee) VALUES('kalshi',?,?,?,?,?,?,'join_partial',0)",
+                            (market, side, price, filled, portions[-1]["ts"], strategy))
     con.commit()
 
 
@@ -411,6 +430,7 @@ def main():
             live = con.execute("SELECT COUNT(*) FROM orders WHERE status='live'").fetchone()[0]
             filled = con.execute("SELECT COUNT(*) FROM orders WHERE status='filled'").fetchone()[0]
             log(f"cycle done in {time.time() - t0:.0f}s: {live} live paper orders, {filled} filled so far")
+            _last_cycle[0] = now
         except Exception as e:
             log(f"error: {type(e).__name__}: {e}")
         if "--once" in sys.argv:
