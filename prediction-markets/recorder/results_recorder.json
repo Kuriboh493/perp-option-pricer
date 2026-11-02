@@ -1,96 +1,92 @@
 {
- "running_hours": 645.2,
- "trade_span_hours": 646.1,
+ "running_hours": 784.6,
+ "trade_span_hours": 785.5,
  "universe_latest": {
-  "kalshi/Economics": 23,
-  "kalshi/Elections": 62,
-  "kalshi/Entertainment": 19,
-  "kalshi/Mentions": 13,
-  "kalshi/Politics": 2,
-  "kalshi/Science and Technology": 1,
-  "pm/other": 10,
-  "pm/politics": 16
+  "kalshi/Companies": 2,
+  "kalshi/Economics": 19,
+  "kalshi/Elections": 63,
+  "kalshi/Entertainment": 7,
+  "kalshi/Mentions": 23,
+  "kalshi/Politics": 6,
+  "pm/entertainment": 1,
+  "pm/other": 14,
+  "pm/politics": 10
  },
  "longshot_buying_observed": {
   "kalshi": {
-   "dollars_per_day": 184620,
-   "contracts_per_day": 1968396,
-   "trades": 129010
+   "dollars_per_day": 228114,
+   "contracts_per_day": 2593327,
+   "trades": 178254
   },
   "pm": {
-   "dollars_per_day": 195466,
-   "contracts_per_day": 1980509,
-   "trades": 62612
+   "dollars_per_day": 180667,
+   "contracts_per_day": 1835714,
+   "trades": 76313
   }
  },
  "markets_with_longshot_buys": {
-  "kalshi": 933,
-  "pm": 260
+  "kalshi": 1072,
+  "pm": 299
  },
  "book_latest": {
   "kalshi": {
-   "avg_ask_size_at_touch": 9209,
-   "avg_ask_depth_to_20c": 76386,
-   "avg_spread_cents": 1.5
-  },
-  "pm": {
-   "avg_ask_size_at_touch": 209485,
-   "avg_ask_depth_to_20c": 472247,
-   "avg_spread_cents": 0.8
+   "avg_ask_size_at_touch": 17407,
+   "avg_ask_depth_to_20c": 125909,
+   "avg_spread_cents": 1.0
   }
  },
  "paper_orders": {
   "kalshi/improve": {
-   "placed": 1840,
-   "filled": 1023,
-   "fill_rate": 0.556,
-   "avg_hours_to_fill": 32.5
+   "placed": 2079,
+   "filled": 1115,
+   "fill_rate": 0.536,
+   "avg_hours_to_fill": 35.8
   },
   "kalshi/join": {
-   "placed": 1979,
-   "filled": 809,
-   "fill_rate": 0.409,
-   "avg_hours_to_fill": 60.9
+   "placed": 2002,
+   "filled": 790,
+   "fill_rate": 0.395,
+   "avg_hours_to_fill": 71.5
   },
   "pm/improve": {
-   "placed": 459,
-   "filled": 373,
-   "fill_rate": 0.813,
-   "avg_hours_to_fill": 9.3
+   "placed": 534,
+   "filled": 432,
+   "fill_rate": 0.809,
+   "avg_hours_to_fill": 9.2
   },
   "pm/join": {
-   "placed": 609,
-   "filled": 426,
-   "fill_rate": 0.7,
-   "avg_hours_to_fill": 30.2
+   "placed": 687,
+   "filled": 476,
+   "fill_rate": 0.693,
+   "avg_hours_to_fill": 32.0
   }
  },
  "partially_filled_live_orders": {
   "kalshi": {
-   "n": 278,
-   "avg_filled": 33.6
+   "n": 313,
+   "avg_filled": 32.9
   },
   "pm": {
-   "n": 40,
-   "avg_filled": 31.2
+   "n": 45,
+   "avg_filled": 33.1
   }
  },
  "adverse_selection_mid_move_1h_after_fill_cents": {
-  "n": 2408,
-  "mean": -0.0,
+  "n": 2643,
+  "mean": -0.06,
   "share_up": 0.47
  },
  "positions": {
   "kalshi": {
-   "opened": 1755,
-   "premium_collected_usd": 16975,
-   "resolved": 352,
-   "realised_pnl_usd": -332,
-   "longshots_that_hit": 35
+   "opened": 1905,
+   "premium_collected_usd": 18630,
+   "resolved": 438,
+   "realised_pnl_usd": -620,
+   "longshots_that_hit": 47
   },
   "pm": {
-   "opened": 799,
-   "premium_collected_usd": 9448,
+   "opened": 908,
+   "premium_collected_usd": 10578,
    "resolved": 0,
    "realised_pnl_usd": 0,
    "longshots_that_hit": 0
@@ -100,32 +96,38 @@
   {
    "platform": "kalshi",
    "market": "CONTROLH-2026-R",
-   "dollars": 2077998,
-   "trades": 31477
+   "dollars": 3121007,
+   "trades": 47980
   },
   {
    "platform": "kalshi",
    "market": "KXBALANCEPOWERCOMBO-27FEB-RR",
-   "dollars": 1189159,
-   "trades": 8249
-  },
-  {
-   "platform": "pm",
-   "market": "0xc5eae79d1ffe716572353962eb926b1e3964c500a4880a7a94f58408218ee76b",
-   "dollars": 556620,
-   "trades": 2746
+   "dollars": 1741115,
+   "trades": 14206
   },
   {
    "platform": "pm",
    "market": "0x5db999fad322cea2914535aae5517060c3f80ad6d8c0231cde2124a434d16846",
-   "dollars": 531367,
-   "trades": 2564
+   "dollars": 598893,
+   "trades": 3365
+  },
+  {
+   "platform": "pm",
+   "market": "0xc5eae79d1ffe716572353962eb926b1e3964c500a4880a7a94f58408218ee76b",
+   "dollars": 561180,
+   "trades": 2896
   },
   {
    "platform": "pm",
    "market": "0x12aa13b3da17ceae1b0a59b5d5b77121e91bb79b4bb0b52bf6543ed3f8d0953b",
    "dollars": 490511,
    "trades": 1295
+  },
+  {
+   "platform": "kalshi",
+   "market": "CONTROLH-2026-D",
+   "dollars": 453529,
+   "trades": 12713
   },
   {
    "platform": "pm",
@@ -135,261 +137,21 @@
   },
   {
    "platform": "kalshi",
-   "market": "CONTROLH-2026-D",
-   "dollars": 328096,
-   "trades": 9674
+   "market": "KXBLUEWAVECOMBO-27FEB",
+   "dollars": 406268,
+   "trades": 6495
   },
   {
    "platform": "pm",
    "market": "0x4e4f77e7dbf4cab666e9a1943674d7ae66348e862df03ea6f44b11eb95731928",
-   "dollars": 320651,
-   "trades": 2789
+   "dollars": 323799,
+   "trades": 2863
   },
   {
    "platform": "pm",
    "market": "0xd5d9fc47718bd553592d126b1fa5e87183d27f3936975b0c04cc0f2dec1f1bb4",
-   "dollars": 315227,
-   "trades": 2993
-  },
-  {
-   "platform": "kalshi",
-   "market": "KXBLUEWAVECOMBO-27FEB",
-   "dollars": 214122,
-   "trades": 3403
+   "dollars": 319203,
+   "trades": 3065
   }
- ],
- "btc_favourites": {
-  "events_traded": 19,
-  "strikes_signalled": 202,
-  "join_orders": {
-   "placed": 202,
-   "filled": 77,
-   "expired": 125,
-   "live": 0,
-   "fill_rate": 0.381
-  },
-  "taker": {
-   "positions": 202,
-   "resolved": 194,
-   "realised_pnl_usd": 249.23,
-   "cents_per_contract": 1.28,
-   "win_rate": 0.974,
-   "avg_price": 0.958
-  },
-  "join": {
-   "positions": 77,
-   "resolved": 76,
-   "realised_pnl_usd": 157.0,
-   "cents_per_contract": 2.07,
-   "win_rate": 0.961,
-   "avg_price": 0.939
-  },
-  "daily_pnl_usd": [
-   {
-    "day": "2026-10-01",
-    "kind": "join",
-    "pnl": 32.0
-   },
-   {
-    "day": "2026-10-01",
-    "kind": "taker",
-    "pnl": 40.17
-   },
-   {
-    "day": "2026-10-02",
-    "kind": "join",
-    "pnl": -75.0
-   },
-   {
-    "day": "2026-10-02",
-    "kind": "taker",
-    "pnl": -77.61
-   },
-   {
-    "day": "2026-10-03",
-    "kind": "join",
-    "pnl": 11.0
-   },
-   {
-    "day": "2026-10-03",
-    "kind": "taker",
-    "pnl": 22.35
-   },
-   {
-    "day": "2026-10-04",
-    "kind": "join",
-    "pnl": 9.0
-   },
-   {
-    "day": "2026-10-04",
-    "kind": "taker",
-    "pnl": -68.19
-   },
-   {
-    "day": "2026-10-05",
-    "kind": "join",
-    "pnl": 15.0
-   },
-   {
-    "day": "2026-10-05",
-    "kind": "taker",
-    "pnl": 38.33
-   },
-   {
-    "day": "2026-10-06",
-    "kind": "join",
-    "pnl": 24.0
-   },
-   {
-    "day": "2026-10-06",
-    "kind": "taker",
-    "pnl": 40.17
-   },
-   {
-    "day": "2026-10-07",
-    "kind": "join",
-    "pnl": 36.0
-   },
-   {
-    "day": "2026-10-07",
-    "kind": "taker",
-    "pnl": 55.18
-   },
-   {
-    "day": "2026-10-08",
-    "kind": "join",
-    "pnl": -51.0
-   },
-   {
-    "day": "2026-10-08",
-    "kind": "join_partial",
-    "pnl": 0.09
-   },
-   {
-    "day": "2026-10-08",
-    "kind": "taker",
-    "pnl": -121.31
-   },
-   {
-    "day": "2026-10-10",
-    "kind": "join",
-    "pnl": 18.0
-   },
-   {
-    "day": "2026-10-10",
-    "kind": "join_partial",
-    "pnl": 0.27
-   },
-   {
-    "day": "2026-10-10",
-    "kind": "taker",
-    "pnl": 37.5
-   },
-   {
-    "day": "2026-10-11",
-    "kind": "join",
-    "pnl": 31.0
-   },
-   {
-    "day": "2026-10-11",
-    "kind": "taker",
-    "pnl": 27.08
-   },
-   {
-    "day": "2026-10-12",
-    "kind": "join",
-    "pnl": 21.0
-   },
-   {
-    "day": "2026-10-12",
-    "kind": "join_partial",
-    "pnl": 1.7
-   },
-   {
-    "day": "2026-10-12",
-    "kind": "taker",
-    "pnl": 45.91
-   },
-   {
-    "day": "2026-10-13",
-    "kind": "join",
-    "pnl": 25.0
-   },
-   {
-    "day": "2026-10-13",
-    "kind": "taker",
-    "pnl": 49.61
-   },
-   {
-    "day": "2026-10-14",
-    "kind": "join",
-    "pnl": 24.0
-   },
-   {
-    "day": "2026-10-14",
-    "kind": "taker",
-    "pnl": 57.14
-   },
-   {
-    "day": "2026-10-16",
-    "kind": "join",
-    "pnl": 24.0
-   },
-   {
-    "day": "2026-10-16",
-    "kind": "join_partial",
-    "pnl": 1.74
-   },
-   {
-    "day": "2026-10-16",
-    "kind": "taker",
-    "pnl": 21.45
-   },
-   {
-    "day": "2026-10-17",
-    "kind": "join",
-    "pnl": -73.0
-   },
-   {
-    "day": "2026-10-17",
-    "kind": "taker",
-    "pnl": -71.98
-   },
-   {
-    "day": "2026-10-20",
-    "kind": "join",
-    "pnl": 28.0
-   },
-   {
-    "day": "2026-10-20",
-    "kind": "taker",
-    "pnl": 43.0
-   },
-   {
-    "day": "2026-10-21",
-    "kind": "join",
-    "pnl": 26.0
-   },
-   {
-    "day": "2026-10-21",
-    "kind": "taker",
-    "pnl": 63.69
-   },
-   {
-    "day": "2026-10-24",
-    "kind": "join",
-    "pnl": 32.0
-   },
-   {
-    "day": "2026-10-24",
-    "kind": "taker",
-    "pnl": 46.74
-   }
-  ],
-  "backtest_reference": {
-   "taker_cents": 2.7,
-   "join_cents": 4.65,
-   "win_rate": 0.97
-  }
- }
+ ]
 }

@@ -1,6 +1,6 @@
 # Retail survey: every trade on Kalshi and Polymarket
 
-A search across Kalshi and Polymarket, all categories, for segments where retail takers systematically overpay, using every recorded trade rather than a model. Companions: [../kalshi-btc/](../kalshi-btc/) tests one series with quotes and execution; [../short-dated-crypto/](../short-dated-crypto/) tests the newer hourly and 15-minute markets; [../recorder/](../recorder/) measures fills live.
+A search across Kalshi and Polymarket, all categories, for segments where retail takers systematically overpay, using every recorded trade rather than a model. Companions: [../short-dated-crypto/](../short-dated-crypto/) tests the newer hourly and 15-minute markets; [../recorder/](../recorder/) measures fills live.
 
 Data: the [Becker prediction-market dataset](https://github.com/jon-becker/prediction-market-analysis) (every Kalshi trade and Polymarket on-chain fill, 2021 to January 2026, 36 GB), plus samples pulled from the Kalshi and Polymarket APIs for 2026. The downloaded data is not committed; `fetch_*.py` and the survey scripts recreate everything.
 
@@ -131,7 +131,7 @@ Short-dated longshots (the crypto Up/Down windows, in-game sports) are priced ab
 | Sports longshots (< 20¢) | **+39%** | −5% | **+11%** | $50.5M | $2.5M | top-5 markets 97% |
 | All longshots < 10¢ | −21% | −37% | −9% | $88.4M | $32.5M | top market 13% |
 
-Finance and politics longshots lose in every year; sports and crypto longshots on Polymarket flip sign between years (a few big upsets pay them), so they are not a pool to sell blindly. The crypto Up/Down families (15-minute, hourly, daily) net to zero for takers on $1.3B: those markets are efficient on average, which matches the quote-level tests in [../kalshi-btc/](../kalshi-btc/) and [../short-dated-crypto/](../short-dated-crypto/).
+Finance and politics longshots lose in every year; sports and crypto longshots on Polymarket flip sign between years (a few big upsets pay them), so they are not a pool to sell blindly. The crypto Up/Down families (15-minute, hourly, daily) net to zero for takers on $1.3B: those markets are efficient on average, which matches the quote-level tests in [../short-dated-crypto/](../short-dated-crypto/).
 
 ## The common thread: longshots priced weeks out
 
@@ -172,9 +172,9 @@ Reading this:
 ## What this says about a strategy
 
 1. The cleanest retail-eating trade on both platforms is **selling long-dated longshots**: post offers at 5–20¢ on "will X happen by [date]" contracts a week or more from resolution, in economics, politics and entertainment, where buyers lose 55–80% of stake. It is lumpy (few events, occasional 5–10× payouts against you), capital is locked until resolution, and on Kalshi you compete with professional makers for the fill; Polymarket makers pay no fee and earn rebates.
-2. **Short-dated crypto markets are efficient.** Polymarket's Up/Down families net to zero for takers on $1.3B, and the tests in [../kalshi-btc/](../kalshi-btc/) and [../short-dated-crypto/](../short-dated-crypto/) confirm it at the quote level. Do not expect a pricing model to beat them.
+2. **Short-dated crypto markets are efficient.** Polymarket's Up/Down families net to zero for takers on $1.3B, and the tests in [../short-dated-crypto/](../short-dated-crypto/) confirm it at the quote level. Do not expect a pricing model to beat them.
 3. **Sports is where the money is, but as a market maker, not a picker**: $101M of maker gross on Kalshi in 2025, mostly spread capture on main lines with large single-event swings. Longshot selling in sports (1.6¢ a contract on $205M) is the retail-facing slice.
-4. Favourites above 90¢ are fairly priced on Kalshi and slightly *cheap* on Polymarket (takers earn 2.6–3.4% on 80–95¢). The [../kalshi-btc/](../kalshi-btc/) result (favourites on Kalshi BTC daily earning 2.7–4.7¢ four hours out) is a quote-level, short-horizon version of the same bias.
+4. Favourites above 90¢ are fairly priced on Kalshi and slightly *cheap* on Polymarket (takers earn 2.6–3.4% on 80–95¢).
 
 ## Limitations
 
