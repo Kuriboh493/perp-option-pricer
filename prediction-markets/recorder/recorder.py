@@ -238,7 +238,9 @@ def resolve_positions(con, now):
             if m.get("status") in ("settled", "finalized") and m.get("result") in ("yes", "no"):
                 settle(con, platform, market, m["result"], now)
         else:
-            r = get(f"https://gamma-api.polymarket.com/markets?condition_ids={market}", "pm", 0.2)
+            # Gamma's /markets returns open markets only unless asked for closed ones; without closed=true a
+            # resolved market comes back as [] and its positions never settle.
+            r = get(f"https://gamma-api.polymarket.com/markets?condition_ids={market}&closed=true", "pm", 0.2)
             m = r[0] if r else {}
             try:
                 prices = json.loads(m.get("outcomePrices") or "[]")
